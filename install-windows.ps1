@@ -39,4 +39,25 @@ foreach ($Target in $Targets) {
   Write-Host "Updated: $Target" -ForegroundColor Green
 }
 
-Write-Host "`nDone! Claude Code, Codex, and Antigravity on this PC will now automatically load MoBlockz rules on every repo." -ForegroundColor Cyan
+$PlaybookDir = Join-Path $env:USERPROFILE ".moblockz\oss-playbook"
+if (-not (Test-Path $PlaybookDir)) {
+  New-Item -ItemType Directory -Path $PlaybookDir -Force | Out-Null
+}
+
+$PlaybookFiles = @(
+  @{ Name = "OSS_PLAYBOOK.md"; Url = "https://raw.githubusercontent.com/MoBlockz/.github/main/OSS_PLAYBOOK.md" },
+  @{ Name = "EXECUTIVE_BRIEF.md"; Url = "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/synthesis/EXECUTIVE_BRIEF.md" },
+  @{ Name = "PLAYBOOK.md"; Url = "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/synthesis/PLAYBOOK.md" },
+  @{ Name = "upgrade-prompt.txt"; Url = "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/distribution/upgrade-prompt.txt" },
+  @{ Name = "chunk-06-skill-stacks.md"; Url = "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/chunks/chunk-06-skill-stacks/SUMMARY.md" }
+)
+
+Write-Host "`nSyncing OSS Engineering Playbook into $PlaybookDir ..." -ForegroundColor Cyan
+foreach ($Item in $PlaybookFiles) {
+  $Dest = Join-Path $PlaybookDir $Item.Name
+  $Content = (Invoke-WebRequest -UseBasicParsing -Uri $Item.Url).Content
+  [System.IO.File]::WriteAllText($Dest, $Content, (New-Object System.Text.UTF8Encoding($false)))
+  Write-Host "Synced: $Dest" -ForegroundColor Green
+}
+
+Write-Host "`nDone! MoBlockz rules and the 35-repo OSS Playbook are ready for Claude Code, Codex, and Antigravity." -ForegroundColor Cyan

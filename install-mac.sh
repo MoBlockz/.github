@@ -40,3 +40,19 @@ for TARGET in "${TARGETS[@]}"; do
     console.log(`Updated: ${target}`);
   ' "$TARGET" "$TMP_RULES" "$START_MARKER" "$END_MARKER"
 done
+
+PLAYBOOK_DIR="$HOME/.moblockz/oss-playbook"
+mkdir -p "$PLAYBOOK_DIR"
+
+sync_doc() {
+  local name="$1"
+  local url="$2"
+  curl -fsSL "$url" -o "$PLAYBOOK_DIR/$name"
+  echo "Synced: $PLAYBOOK_DIR/$name"
+}
+
+sync_doc "OSS_PLAYBOOK.md" "https://raw.githubusercontent.com/MoBlockz/.github/main/OSS_PLAYBOOK.md"
+sync_doc "EXECUTIVE_BRIEF.md" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/synthesis/EXECUTIVE_BRIEF.md"
+sync_doc "PLAYBOOK.md" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/synthesis/PLAYBOOK.md"
+sync_doc "upgrade-prompt.txt" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/distribution/upgrade-prompt.txt"
+sync_doc "chunk-06-skill-stacks.md" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/chunks/chunk-06-skill-stacks/SUMMARY.md"
