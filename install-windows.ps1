@@ -60,4 +60,55 @@ foreach ($Item in $PlaybookFiles) {
   Write-Host "Synced: $Dest" -ForegroundColor Green
 }
 
-Write-Host "`nDone! MoBlockz rules and the 35-repo OSS Playbook are ready for Claude Code, Codex, and Antigravity." -ForegroundColor Cyan
+if ($env:MOBLOCKZ_SKIP_SKILLS -ne "1") {
+  Write-Host "`nInstalling OSS skill stacks (pstack + mattpocock/skills)..." -ForegroundColor Cyan
+  $PrevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+
+  if (Get-Command npx -ErrorAction SilentlyContinue) {
+    & npx --yes open-pstack --yes
+    if ($LASTEXITCODE -ne 0) {
+      Write-Warning "open-pstack exited with code $LASTEXITCODE. Run 'npx open-pstack' manually to inspect."
+    }
+  } else {
+    Write-Warning "Skipped pstack: 'npx' (Node.js 20+) not found on PATH."
+  }
+
+  if (Get-Command claude -ErrorAction SilentlyContinue) {
+    & claude plugin install mattpocock-skills@claude-plugins-official
+    if ($LASTEXITCODE -ne 0) {
+      Write-Warning "Could not install mattpocock-skills for Claude Code."
+    }
+  }
+
+  if (Get-Command codex -ErrorAction SilentlyContinue) {
+    & codex plugin marketplace add mattpocock/skills
+    & codex plugin add mattpocock-skills@mattpocock
+    if ($LASTEXITCODE -ne 0) {
+      Write-Warning "Could not install mattpocock-skills for Codex."
+    }
+  }
+
+  if (Get-Command agy -ErrorAction SilentlyContinue) {
+    $MpCacheRoot = Join-Path $env:USERPROFILE ".claude\plugins\cache\claude-plugins-official\mattpocock-skills"
+    $MpCacheDir = $null
+    if (Test-Path $MpCacheRoot) {
+      $Latest = Get-ChildItem -Path $MpCacheRoot -Directory | Sort-Object Name | Select-Object -Last 1
+      if ($null -ne $Latest) { $MpCacheDir = $Latest.FullName }
+    }
+    if ($null -ne $MpCacheDir) {
+      & agy plugin install $MpCacheDir
+    } elseif (Get-Command git -ErrorAction SilentlyContinue) {
+      $TmpMp = Join-Path ([System.IO.Path]::GetTempPath()) ("moblockz-mp-skills-" + [System.Guid]::NewGuid().ToString("N"))
+      & git clone --depth 1 https://github.com/mattpocock/skills.git $TmpMp
+      if ($LASTEXITCODE -eq 0) {
+        & agy plugin install $TmpMp
+      }
+      if (Test-Path $TmpMp) { Remove-Item -Path $TmpMp -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+  }
+
+  $ErrorActionPreference = $PrevEap
+}
+
+Write-Host "`nDone! MoBlockz rules, OSS Playbook, pstack, and mattpocock/skills are ready for Claude Code, Codex, and Antigravity." -ForegroundColor Cyan

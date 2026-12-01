@@ -8,6 +8,9 @@ Distilled from our primary-source audit of **35 agentic OSS repositories** (~3.0
   - `~/.moblockz/oss-playbook/PLAYBOOK.md` (full 35-repo matrix + Tier 1-3 adoption playbook)
   - `~/.moblockz/oss-playbook/upgrade-prompt.txt` (stack-aware Week 1 repo audit & hardening prompt)
   - `~/.moblockz/oss-playbook/chunk-06-skill-stacks.md` (`poteto`/`pstack`, `mattpocock`, `superpowers`, `gstack`, `spec-kit`, `BMAD`, `OpenSpec`)
+- **Installed skill stacks** (wired by `install-windows.ps1` / `install-mac.sh`):
+  - **`pstack`** (`cursor/plugins/pstack` via `npx open-pstack` / `michael-denyer/pstack-claude`) — `/poteto-mode`, `/unslop`, `/blast-radius`, `/interrogate`, `/create-verification-skill`, `/create-formal-verification-skill` (installed per detected harness without double-loading `~/.agents/skills`).
+  - **`mattpocock/skills`** (`mattpocock-skills@claude-plugins-official` / `mattpocock/skills`) — `/grill-me`, `/grill-with-docs`, `GLOSSARY.md`, `/implement-spec`, fresh-context subagent workflows.
 - **Online (always latest):**
   - Repository: https://github.com/Ty-Robb/agentic-oss-assessments
   - Interactive explorer: https://agentic-oss-site.vercel.app

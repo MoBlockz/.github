@@ -56,3 +56,43 @@ sync_doc "EXECUTIVE_BRIEF.md" "https://raw.githubusercontent.com/Ty-Robb/agentic
 sync_doc "PLAYBOOK.md" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/synthesis/PLAYBOOK.md"
 sync_doc "upgrade-prompt.txt" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/distribution/upgrade-prompt.txt"
 sync_doc "chunk-06-skill-stacks.md" "https://raw.githubusercontent.com/Ty-Robb/agentic-oss-assessments/main/chunks/chunk-06-skill-stacks/SUMMARY.md"
+
+if [[ "${MOBLOCKZ_SKIP_SKILLS:-0}" != "1" ]]; then
+  echo ""
+  echo "Installing OSS skill stacks (pstack + mattpocock/skills)..."
+
+  if command -v npx >/dev/null 2>&1; then
+    npx --yes open-pstack --yes || echo "Warning: open-pstack failed; run 'npx open-pstack' manually to inspect."
+  else
+    echo "Skipped pstack: 'npx' (Node.js 20+) not found on PATH."
+  fi
+
+  if command -v claude >/dev/null 2>&1; then
+    claude plugin install mattpocock-skills@claude-plugins-official \
+      || echo "Warning: could not install mattpocock-skills for Claude Code."
+  fi
+
+  if command -v codex >/dev/null 2>&1; then
+    codex plugin marketplace add mattpocock/skills || true
+    codex plugin add mattpocock-skills@mattpocock \
+      || echo "Warning: could not install mattpocock-skills for Codex."
+  fi
+
+  if command -v agy >/dev/null 2>&1; then
+    MP_CACHE_DIR="$(find "$HOME/.claude/plugins/cache/claude-plugins-official/mattpocock-skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
+    if [[ -n "$MP_CACHE_DIR" && -d "$MP_CACHE_DIR" ]]; then
+      agy plugin install "$MP_CACHE_DIR" \
+        || echo "Warning: could not install mattpocock-skills for Antigravity."
+    elif command -v git >/dev/null 2>&1; then
+      TMP_MP="$(mktemp -d)"
+      if git clone --depth 1 https://github.com/mattpocock/skills.git "$TMP_MP" >/dev/null 2>&1; then
+        agy plugin install "$TMP_MP" \
+          || echo "Warning: could not install mattpocock-skills for Antigravity."
+      fi
+      rm -rf "$TMP_MP"
+    fi
+  fi
+fi
+
+echo ""
+echo "Done! MoBlockz rules, the OSS Playbook, pstack, and mattpocock/skills are ready."

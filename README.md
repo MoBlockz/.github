@@ -7,7 +7,7 @@ This repository supplies organization-wide GitHub defaults, the one-way release 
 - `.github/pull_request_template.md` — Automatically applied by GitHub to every repository in `MoBlockz` (`Observed / Not Run` and `Performance` disclosure).
 - `GLOBAL_AGENTS.md` — Kid-safe MoBlockz rules, the official GitHub Release handoff flow, and core engineering guardrails.
 - `OSS_PLAYBOOK.md` — Compact reference distilling our 35-repo OSS audit (`poteto`/`pstack`, `mattpocock/skills` & `sandcastle`, `BMAD`, `orca`, `opencode`, `openclaw`, `pi`, `cmux`, `paseo`, `OpenHands`, `t3code`) and New Project bootstrap checklist.
-- `install-windows.ps1` / `install-mac.sh` — Idempotent one-line installers that sync `GLOBAL_AGENTS.md` into Claude Code, Codex, and Antigravity (using safe `<!-- moblockz-rules:start/end -->` markers) and cache the OSS Engineering Playbook locally in `~/.moblockz/oss-playbook/`.
+- `install-windows.ps1` / `install-mac.sh` — Idempotent one-line installers that sync `GLOBAL_AGENTS.md` into Claude Code, Codex, and Antigravity (using safe `<!-- moblockz-rules:start/end -->` markers), cache the OSS Engineering Playbook in `~/.moblockz/oss-playbook/`, and install **`pstack`** (`npx open-pstack`) plus **`mattpocock/skills`** into each detected harness without double-loading `~/.agents/skills`. Set `MOBLOCKZ_SKIP_SKILLS=1` to sync rules and playbook files only.
 
 ## One-Way Release Flow to `moblockz.com`
 
