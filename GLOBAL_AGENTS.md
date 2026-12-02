@@ -7,6 +7,15 @@ These rules apply across all `MoBlockz` repositories and kids' game projects. Wh
 - **Keep it simple and encouraging.** Kids (including a 9-year-old) build and playtest these projects. Use plain, short explanations and handle git, file organization, and checks yourself instead of asking a kid to run terminal commands.
 - **Keep games safe by default.** Browser games must stay zero-ad, zero-login, and zero-tracking, using private room codes only for multiplayer. Minecraft Bedrock add-ons must stay family-safe, avoid modifying vanilla files where possible, and remind players to back up worlds before installing.
 
+## Making Levels Fun (WebDevCody workflow)
+
+When designing or generating a game level, follow this order so the level is fair and fun before it looks pretty. Full thread, source link, and a kid-friendly checklist: [`docs/webdevcody-game-advice.md`](docs/webdevcody-game-advice.md) (from [@webdevcody](https://x.com/webdevcody), 2 December 2026).
+
+- **Pick a setting first**, then generate several 2D map layouts. Score them by walk distance to objectives and the path from enemy spawns to the player, and pick the layout that looks best.
+- **Gray-box the level** (simple shapes, no fancy art). Run about 20 simulated playthroughs and aim for a 40–60% human win rate and about 3 minutes to win. If it is too hard, ease the objectives or add weapons and ammo.
+- **Play it yourself**, then polish last: ambient sounds, props, and textures. Polish is expensive in tokens, so do it only when the layout already works. Play again and fix anything that isn't fun or balanced.
+- **Models:** Claude Opus 5.5 works well for this workflow. Fable may help with art and rendering if you can afford it, but Cody said he does not actually use Fable here.
+
 ## Release Flow to `moblockz.com` (One-Way Handoff)
 
 - **Never push or merge directly to `MoBlockz/website` from a game/add-on session.** Keep all game work inside its own repository.
